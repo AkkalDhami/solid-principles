@@ -1,19 +1,30 @@
-import { Bird, Eagle, FlyingBird, Penguin } from "./Bird";
+import {
+  Account,
+  BaseAccount,
+  CurrentAccount,
+  FixedDepositAccount,
+  SavingsAccount
+} from "./Account";
 
-function describeMovement(bird: Bird): void {
-  console.log(`${bird.name} ${bird.move()}.`);
+function describeDeposit(account: BaseAccount): void {
+  account.deposit(100);
+  console.log(`Deposited $100. Balance: $${account.balance}`);
 }
 
-function describeFlight(bird: FlyingBird): void {
-  console.log(`${bird.name} ${bird.fly()}.`);
+function describeWithdrawal(account: Account): void {
+  account.withdraw(50);
+  console.log(`Withdrew $50. Balance: $${account.balance}`);
 }
 
-const eagle = new Eagle();
-const penguin = new Penguin();
+const savings = new SavingsAccount(200);
+const current = new CurrentAccount(300);
+const fixedDeposit = new FixedDepositAccount(1_000);
 
-// Both birds can replace the Bird abstraction safely.
-describeMovement(eagle);
-describeMovement(penguin);
+// Every account can replace BaseAccount and use the deposit contract.
+describeDeposit(savings);
+describeDeposit(current);
+describeDeposit(fixedDeposit);
 
-// Only birds that support flight are passed to the flight-specific abstraction.
-describeFlight(eagle);
+// Only withdraw-capable accounts are passed to the withdrawal abstraction.
+describeWithdrawal(savings);
+describeWithdrawal(current);

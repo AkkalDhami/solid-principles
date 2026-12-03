@@ -14,3 +14,11 @@ This example includes:
 
 To add a new rule, create another `Discount` implementation instead of adding
 another conditional branch to `OrderTotal`.
+
+## Run the example
+
+From the repository root, run:
+
+```bash
+npx tsx 02-o-open-closed/ocp.ts
+```
