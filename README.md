@@ -81,12 +81,14 @@ The socket is the stable abstraction.
 > Subtypes must be substitutable for their base types without breaking the
 > program.
 
-If a function accepts a `Bird`, every valid bird should be usable there without
-special cases or unexpected errors. Since penguins cannot fly, `fly()` belongs
-to a narrower `FlyingBird` abstraction instead of the base `Bird` abstraction.
+If a function accepts a `BaseAccount`, every valid account should support the
+deposit behavior promised by that abstraction. A fixed-deposit account cannot
+withdraw funds freely, so `withdraw()` belongs to the narrower `Account`
+abstraction instead.
 
-The example in `03-l-liskov-substitution/` shows how `Eagle` and `Penguin` can
-both replace `Bird`, while only `Eagle` is used where flying is required.
+The example in [`03-l-liskov-substitution/`](./03-l-liskov-substitution/) shows
+how savings and current accounts provide withdrawals while fixed-deposit
+accounts support only the base account contract.
 
 > **Keep abstractions honest: a subtype should support the promises made by its
 > base type.**
@@ -99,4 +101,20 @@ both replace `Bird`, while only `Eagle` is used where flying is required.
 > Clients should not be forced to depend on interfaces they don't use.
 
 **Prefer several small, focused interfaces over one giant interface.**
+
+The example in [`04-interface-segregation/`](./04-interface-segregation/)
+separates user lookup from email delivery. `UserReader` and `EmailSender` let
+classes depend only on the behavior they actually need.
+
+---
+
+### 5. D — Dependency Inversion Principle
+
+> High-level modules should not depend on low-level modules. Both should depend
+> on abstractions.
+
+The example in [`05-dependency-inversion/`](./05-dependency-inversion/)
+shows a controller and service depending on `Service` and `Repository`
+contracts. Concrete MongoDB or PostgreSQL repositories can be substituted
+without changing the high-level workflow.
 
